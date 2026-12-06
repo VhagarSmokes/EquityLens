@@ -60,6 +60,31 @@ st.markdown(
     .hero-sub { color:#9eb2cc; font-size:.9rem; }
     .ticker-pill { display:inline-block; margin-top:13px; padding:5px 10px; border:1px solid rgba(85,214,255,.28); border-radius:999px; color:#b9efff; background:rgba(37,140,180,.10); font: .72rem 'DM Mono',monospace; }
     .small-note { color:#91a2bb; font-size:.82rem; }
+    /* EQUITYLENS UX POLISH */
+    ::selection { background:rgba(85,214,255,.28); color:#fff; }
+    .block-container { max-width:1560px; padding-left:2.2rem; padding-right:2.2rem; }
+    [data-testid="stSidebar"] { min-width:290px; }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { line-height:1.55; }
+    [data-testid="stSidebar"] .stSelectbox label,
+    [data-testid="stSidebar"] .stTextInput label { font-size:.78rem; font-weight:700; letter-spacing:.025em; }
+    [data-testid="stMetric"] { min-height:112px; display:flex; flex-direction:column; justify-content:center; }
+    [data-testid="stMetricValue"] { font-size:clamp(1.18rem,1.7vw,1.85rem); line-height:1.2; overflow-wrap:anywhere; }
+    [data-testid="stMetricLabel"] p { font-size:.72rem; }
+    div[data-testid="stTabs"] { margin-top:1.15rem; }
+    div[data-testid="stTabs"] > div:first-child { overflow-x:auto; scrollbar-width:thin; scrollbar-color:rgba(85,214,255,.35) transparent; padding-bottom:4px; }
+    div[data-testid="stTabs"] button { white-space:nowrap; font-size:.82rem; padding:9px 13px; }
+    div[data-testid="stTabs"] button:hover { color:#eaf8ff; border-color:rgba(85,214,255,.22); }
+    [data-testid="stPlotlyChart"] { background:linear-gradient(145deg,rgba(15,27,45,.72),rgba(9,17,30,.72)); border:1px solid rgba(111,153,202,.14); border-radius:15px; padding:8px 8px 0 8px; }
+    [data-testid="stDataFrame"] { background:rgba(12,22,37,.7); }
+    [data-testid="stExpander"] summary { font-weight:700; }
+    .stButton>button, .stDownloadButton>button { min-height:42px; }
+    .stTextInput input:focus, .stTextArea textarea:focus { border-color:rgba(85,214,255,.75)!important; box-shadow:0 0 0 2px rgba(85,214,255,.10)!important; }
+    @media (max-width:900px) {
+        .block-container { padding-left:1rem; padding-right:1rem; padding-top:1rem; }
+        .hero { padding:20px; }
+        .hero-title { font-size:1.45rem; }
+        [data-testid="stMetric"] { padding:12px; min-height:96px; }
+    }
     footer { visibility:hidden; }
     </style>
     """,
@@ -135,6 +160,17 @@ def fmt_pct(value, already_percent=False):
 def fmt_cr(value):
     value = number(value)
     return f"₹{value / 1e7:,.2f} Cr" if pd.notna(value) else "N/A"
+
+
+def fmt_market_cap(value):
+    """Format large market capitalisations compactly in Indian units."""
+    value = number(value)
+    if pd.isna(value):
+        return "N/A"
+    crore = value / 1e7
+    if crore >= 100000:
+        return f"₹{crore / 100000:,.2f} L Cr"
+    return f"₹{crore:,.0f} Cr"
 
 
 def clean_history(frame):
@@ -466,6 +502,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+st.caption("MARKET DATA SNAPSHOT  ·  Yahoo Finance feed  ·  May be delayed or incomplete")
 
 with st.spinner(f"Loading market data for {ticker}..."):
     history = get_history(ticker, period)
@@ -493,7 +530,7 @@ company_name = info.get("longName") or info.get("shortName") or (company if not 
 st.subheader("Market Snapshot")
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Latest Price", fmt_inr(current_price), fmt_pct(daily_change, already_percent=True))
-m2.metric("Market Capitalisation", fmt_cr(info.get("marketCap")))
+m2.metric("Market Capitalisation", fmt_market_cap(info.get("marketCap")))
 m3.metric("52-week High", fmt_inr(info.get("fiftyTwoWeekHigh")))
 m4.metric("52-week Low", fmt_inr(info.get("fiftyTwoWeekLow")))
 
@@ -528,7 +565,7 @@ tabs = st.tabs([
 
 with tabs[0]:
     st.subheader(f"{company_name} — Research Overview")
-    st.plotly_chart(make_price_chart(indicators), use_container_width=True)
+    st.plotly_chart(make_price_chart(indicators), width="stretch")
 
     perf_cols = st.columns(4)
     for col, label, period_key in zip(perf_cols, ["1 month", "3 months", "6 months", "1 year"], ["1mo", "3mo", "6mo", "1y"]):
@@ -555,7 +592,7 @@ with tabs[0]:
     st.markdown("#### Recent price observations")
     display_cols = [c for c in ["Open", "High", "Low", "Close", "Volume"] if c in history.columns]
     if display_cols:
-        st.dataframe(history[display_cols].tail(10).sort_index(ascending=False), use_container_width=True)
+        st.dataframe(history[display_cols].tail(10).sort_index(ascending=False), width="stretch")
 
 # ============================= TECHNICAL =============================
 
@@ -565,7 +602,7 @@ with tabs[1]:
     price_fig = make_price_chart(indicators)
     st.plotly_chart(
         price_fig,
-        use_container_width=True,
+        width="stretch",
         key="technical_price_chart"
     )
     last = indicators.iloc[-1]
@@ -621,7 +658,7 @@ with tabs[1]:
 
     st.plotly_chart(
         macd_fig,
-        use_container_width=True,
+        width="stretch",
         key="macd_chart"
     )
 
@@ -657,7 +694,7 @@ with tabs[1]:
 
     st.plotly_chart(
         bb_fig,
-        use_container_width=True,
+        width="stretch",
         key="bollinger_chart"
     )
 
@@ -668,10 +705,10 @@ with tabs[1]:
         if indicators["Volume SMA 20"].notna().any():
             vol_fig.add_trace(go.Scatter(x=indicators.index, y=indicators["Volume SMA 20"], name="20-day average volume"))
         vol_fig.update_layout(template="plotly_dark", height=300, paper_bgcolor="#0b1120", plot_bgcolor="#111827")
-        st.plotly_chart(vol_fig, use_container_width=True)
+        st.plotly_chart(vol_fig, width="stretch")
 
     st.markdown("#### Indicator reference")
-    st.dataframe(indicators[["Close", "EMA 20", "EMA 50", "EMA 200", "RSI 14", "MACD", "MACD Signal", "BB Upper", "BB Lower"]].tail(15).sort_index(ascending=False), use_container_width=True)
+    st.dataframe(indicators[["Close", "EMA 20", "EMA 50", "EMA 200", "RSI 14", "MACD", "MACD Signal", "BB Upper", "BB Lower"]].tail(15).sort_index(ascending=False), width="stretch")
 
 # ============================= FUNDAMENTALS =============================
 
@@ -705,7 +742,7 @@ with tabs[2]:
     statement_choice = st.selectbox("Choose statement", ["Income Statement", "Balance Sheet", "Cash Flow"])
     selected_statement = {"Income Statement": income, "Balance Sheet": balance, "Cash Flow": cashflow}[statement_choice]
     if selected_statement is not None and not selected_statement.empty:
-        st.dataframe(selected_statement, use_container_width=True)
+        st.dataframe(selected_statement, width="stretch")
     else:
         st.info(f"{statement_choice} is not available from the current data source.")
 
@@ -727,7 +764,7 @@ with tabs[2]:
             if not ni.empty:
                 fig.add_trace(go.Scatter(x=[str(x.date()) if hasattr(x, "date") else str(x) for x in ni.index], y=ni.values, name="Net income", mode="lines+markers", yaxis="y2"))
             fig.update_layout(template="plotly_dark", height=370, paper_bgcolor="#0b1120", plot_bgcolor="#111827", yaxis=dict(title="Revenue"), yaxis2=dict(title="Net income", overlaying="y", side="right"))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
 # ============================= VALUATION =============================
 
@@ -775,7 +812,7 @@ with tabs[3]:
             st.success(f"Illustrative DCF value per share: {fmt_inr(value_per_share)}")
             st.write(f"Present value of projected cash flows: **{fmt_cr(sum(pv_cashflows))}**")
             st.write(f"Present value of terminal value: **{fmt_cr(pv_terminal)}**")
-            st.dataframe(pd.DataFrame({"Year": range(1, int(projection_years) + 1), "Projected FCF (₹)": projected, "Present value (₹)": pv_cashflows}), use_container_width=True)
+            st.dataframe(pd.DataFrame({"Year": range(1, int(projection_years) + 1), "Projected FCF (₹)": projected, "Present value (₹)": pv_cashflows}), width="stretch")
             st.caption("This simplified model does not automatically adjust enterprise value for debt, cash, minority interests or other claims. Validate all assumptions independently.")
 
 # ============================= RISK =============================
@@ -817,12 +854,12 @@ with tabs[4]:
         dd_fig = go.Figure()
         dd_fig.add_trace(go.Scatter(x=drawdown.index, y=drawdown * 100, fill="tozeroy", name="Drawdown (%)", line=dict(color="#f87171")))
         dd_fig.update_layout(template="plotly_dark", height=330, paper_bgcolor="#0b1120", plot_bgcolor="#111827", yaxis_title="Drawdown (%)")
-        st.plotly_chart(dd_fig, use_container_width=True)
+        st.plotly_chart(dd_fig, width="stretch")
 
     hist_fig = go.Figure()
     hist_fig.add_trace(go.Histogram(x=returns * 100, nbinsx=45, name="Daily returns"))
     hist_fig.update_layout(template="plotly_dark", height=330, paper_bgcolor="#0b1120", plot_bgcolor="#111827", xaxis_title="Daily return (%)", yaxis_title="Frequency")
-    st.plotly_chart(hist_fig, use_container_width=True)
+    st.plotly_chart(hist_fig, width="stretch")
 
 # ============================= PEER COMPARISON =============================
 
@@ -856,11 +893,11 @@ with tabs[5]:
 
     if "equitylens_peer_comparison" in st.session_state:
         comparison = st.session_state["equitylens_peer_comparison"]
-        st.dataframe(comparison, use_container_width=True)
+        st.dataframe(comparison, width="stretch")
         if comparison["P/E"].notna().sum() >= 2:
             pe_fig = go.Figure(go.Bar(x=comparison["Ticker"], y=comparison["P/E"], name="P/E"))
             pe_fig.update_layout(template="plotly_dark", height=320, paper_bgcolor="#0b1120", plot_bgcolor="#111827", yaxis_title="Trailing P/E")
-            st.plotly_chart(pe_fig, use_container_width=True)
+            st.plotly_chart(pe_fig, width="stretch")
     else:
         st.info("Enter peer tickers and click **Load peer comparison** to retrieve comparable metrics.")
 
@@ -1064,7 +1101,7 @@ with tabs[8]:
         st.info(verdict_explanation)
 
     st.markdown("#### Signal breakdown")
-    st.dataframe(pd.DataFrame(signal_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(signal_rows), width="stretch", hide_index=True)
     st.caption(
         "Scoring rules are deliberately visible: EMA/MACD direction, RSI range, ROE, profit margin, "
         "debt/equity and P/E thresholds. They are not sector-adjusted; banks, insurers and cyclical "
@@ -1114,7 +1151,7 @@ with tabs[8]:
         forecast_display = forecast_df.copy()
         for col in ["Bear case (₹)", "Base case (₹)", "Bull case (₹)"]:
             forecast_display[col] = forecast_display[col].map(lambda value: f"₹{value:,.2f}")
-        st.dataframe(forecast_display, use_container_width=True, hide_index=True)
+        st.dataframe(forecast_display, width="stretch", hide_index=True)
 
         forecast_fig = go.Figure()
         forecast_fig.add_trace(go.Scatter(x=forecast_df["Year"], y=forecast_df["Bear case (₹)"], mode="lines+markers", name="Bear case", line=dict(color="#f87171", dash="dash")))
@@ -1126,7 +1163,7 @@ with tabs[8]:
             yaxis_title="Illustrative price (₹)", hovermode="x unified",
             margin=dict(l=10, r=10, t=25, b=10)
         )
-        st.plotly_chart(forecast_fig, use_container_width=True, key="five_year_scenario_chart")
+        st.plotly_chart(forecast_fig, width="stretch", key="five_year_scenario_chart")
 
         st.markdown("#### Year-five scenario summary")
         y5 = forecast_df.iloc[-1]
