@@ -1,0 +1,5 @@
+PASS equity static 1440
+PASS equity static 375
+equity /health loopback 30 requests, concurrency 3, successes 30 median ms 1.89 p95 ms 2.68 requests/sec 1330.0
+PASS equity local 1440
+PASS equity local 375

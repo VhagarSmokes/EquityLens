@@ -1,0 +1,88 @@
+Testing 1440
+equity Reliance Industries [True, False, 'RELIANCE.NS', 20, 59, 1261]
+width 1440
+tab Financials 1440 Annual ratios
+statement file,lines EquityLens-DEMO-RELIANCE-Income.csv 11
+tab Peers 1440 Peer comparison
+tab Risk 1440 Historical risk
+tab News 1440 Company news
+tab Valuation 1440 Cash flow to the firm
+valuation Synthetic workspace
+Close 30 Jun 2025
+Latest FY 31 Mar 2025
+Illustrative prices and statements
+Data sources
+Reliance Industries
+NSE
+RELIANCE
+·
+Energy
+Compare
+₹1,482.65
++26.79 (+1.84%)
+1D
+Sample · 30 Jun 2025
+Overview
+Financials
+Peers
+Valuation
+Risk
+News
+Cash flow to the firm
+Reset assumptions
+
+Annual inputs · 2025-03-31 · INR. Change any percentage to recalculate all  ['2024-03-31', '2025-03-31']
+DCF, drawdown, short history, denominator [100.99999999999997, None, None, 125.25079345703125, -19.999999999999996, {}, None]
+triggered 1
+holding [{'s': 'RELIANCE.NS', 'qty': 3, 'cost': 120}]
+holdings export EquityLens-DEMO-portfolio.csv
+saved state [1, 'Inspect the cash flows', 1]
+screen rows 12
+search INFY.NS
+fixture stale merge [True, {}, 'full']
+all demo checks passed
+PASS 1440
+Testing 375
+equity Reliance Industries [True, False, 'RELIANCE.NS', 20, 59, 1261]
+width 375
+tab Financials 375 Annual ratios
+statement file,lines EquityLens-DEMO-RELIANCE-Income.csv 11
+tab Peers 375 Peer comparison
+tab Risk 375 Historical risk
+tab News 375 Company news
+tab Valuation 375 Cash flow to the firm
+valuation Synthetic workspace
+Close 30 Jun 2025
+Data sources
+Reliance Industries
+NSE
+RELIANCE
+₹1,482.65
++26.79 (+1.84%)
+1D
+Sample · 30 Jun 2025
+Overview
+Financials
+Peers
+Valuation
+Risk
+News
+Cash flow to the firm
+Reset assumptions
+
+Annual inputs · 2025-03-31 · INR. Change any percentage to recalculate all three scenarios.
+
+Revenue growth (%)
+EBIT margin (%)
+Tax rate (%)
+D&A / sa ['2024-03-31', '2025-03-31']
+DCF, drawdown, short history, denominator [100.99999999999997, None, None, 125.25079345703125, -19.999999999999996, {}, None]
+triggered 1
+holding [{'s': 'RELIANCE.NS', 'qty': 3, 'cost': 120}]
+holdings export EquityLens-DEMO-portfolio.csv
+saved state [1, 'Inspect the cash flows', 1]
+screen rows 12
+search INFY.NS
+fixture stale merge [True, {}, 'full']
+all demo checks passed
+PASS 375

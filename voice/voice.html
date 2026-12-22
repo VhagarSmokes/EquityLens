@@ -1,0 +1,23 @@
+<dialog id="vv-panel" aria-labelledby="vv-heading">
+ <div class="shell">
+  <header><div><span class="tag">Vapi · Web call</span><h2 id="vv-heading"></h2></div><button id="vv-close" aria-label="Close and end call">✕</button></header>
+  <div class="bar"><div id="vv-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span id="vv-state"></span><span id="vv-clock"></span><button id="vv-start" class="primary">Start call</button><div id="vv-controls" hidden><button id="vv-mute">Mute</button> <button id="vv-stop">End call</button></div></div>
+  <p id="vv-status" role="status"></p>
+  <details id="vv-details"><summary>Connect a Vapi account</summary>
+   <p>Use the public key from <a href="https://dashboard.vapi.ai" target="_blank" rel="noopener noreferrer">Vapi</a>. Keep your private key out of this form. The key is cleared when you close this panel.</p>
+   <label>Public web key<input id="vv-key" type="password" autocomplete="off" spellcheck="false" maxlength="2500" placeholder="Vapi public key"></label>
+   <label>Saved assistant ID (optional)<input id="vv-assistant" autocomplete="off" maxlength="100" placeholder="Use the included assistant"></label>
+   <p>Allow transient assistants to use the built-in configuration. A saved assistant must have the same tool definition. <button id="vv-save" type="button">Export setup JSON</button></p>
+   <p id="vv-scope"></p>
+   <label class="check"><input type="checkbox" id="vv-consent">I agree to Vapi and its providers processing my audio and spoken results. Calls can use paid credits.</label>
+  </details>
+  <section><h3>Ask the dashboard</h3><p id="vv-intro"></p>
+   <div id="vv-examples"></div>
+   <form id="vv-form"><input id="vv-text" maxlength="300" aria-label="Question or corrected transcript" required placeholder="Type or edit the transcript"><button class="primary">Ask</button></form>
+   <small>Typed questions stay in this app. No Vapi call required.</small>
+   <p id="vv-answer" aria-live="polite"></p><small id="vv-origin"></small>
+   <div class="tools"><button id="vv-read">Read aloud</button><button id="vv-view" hidden>Open view</button><button id="vv-clear">Clear</button></div>
+  </section>
+  <div id="vv-log" aria-label="Conversation"></div><p id="vv-partial"></p>
+ </div>
+</dialog>

@@ -1,0 +1,17 @@
+Annual ratios, missing inputs, stale periods, sector exclusions, balance reconciliation and FCFF passed.
+Snapshot replacement, foreign currency, unknown currency, quote merge and failed refresh passed.
+test_cache (test_feed.TestFeed.test_cache) ... ok
+test_contract (test_feed.TestFeed.test_contract) ... ok
+test_http (test_feed.TestFeed.test_http) ... 127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 403 -
+127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 400 -
+127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 413 -
+127.0.0.1 - - [20/Dec/2026 13:04:30] "POST /api/feed HTTP/1.1" 503 -
+ok
+test_join (test_feed.TestFeed.test_join) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.515s
+
+OK

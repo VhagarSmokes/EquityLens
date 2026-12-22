@@ -1,0 +1,17 @@
+{
+  "name": "dashboard-voice",
+  "version": "1.0.0",
+  "description": "Read-only Vapi dashboard tools",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@vapi-ai/web": "3.1.1",
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

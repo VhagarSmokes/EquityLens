@@ -1,0 +1,35 @@
+name: Application verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python setup_assets.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-linux.lock
+      - run: python -m pip install ruff==0.17.8 && ruff check --select E9,F63,F7,F82 .
+      - run: python -m unittest discover -s tests -v
+      - run: node tests/finance.cjs && node tests/snapshots.cjs
+      - run: python build_demo.py
+      - run: python -m pip install playwright pymupdf && python -m playwright install --with-deps chromium
+      - run: python tests/journeys.py
+      - run: python voice/test_voice.py && python voice/check_sdk.py
+      - run: python -m pip install -r filings/requirements.txt && python filings/check.py && python filings/check_routing.py
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: python -m pip install -r filings/extraction-requirements.txt reportlab==4.4.10 && python filings/check_extract.py
+      - run: python tests/browser_flow.py
+      - run: docker build -t portfolio-app .
+      - run: |
+          docker run -d --name demo -p 127.0.0.1:8002:8002 portfolio-app
+          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8002/health
+      - if: always()
+        run: docker rm -f demo || true

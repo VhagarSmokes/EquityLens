@@ -1,0 +1,3 @@
+# Bundled sentence encoder
+
+Xenova/all-MiniLM-L6-v2, revision 751bff37182d3f1213fa05d7196b954e230abad9. Source files [ONNX INT8](https://huggingface.co/Xenova/all-MiniLM-L6-v2/blob/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx) and [tokenizer](https://huggingface.co/Xenova/all-MiniLM-L6-v2/blob/751bff37182d3f1213fa05d7196b954e230abad9/tokenizer.json) are distributed unchanged under the included Apache License 2.0. The original checkpoint is [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). This is an English sentence embedding model. It does not generate text.

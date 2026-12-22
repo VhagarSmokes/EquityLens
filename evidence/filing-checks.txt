@@ -1,0 +1,11 @@
+lexical top pages [1, 2, 3]
+dense top pages [1, 2, 3]
+hybrid top pages [1, 2, 3]
+reranked top pages [1, 2, 3]
+PASS index deduplication, date cutoff, issuer isolation and filing versions
+fundamentals {'tasks': ['fundamentals'], 'scores': {'fundamentals': 0.7775, 'valuation': 0.3645, 'risk': 0.1988, 'filings': 0.2705}, 'elapsed_ms': 446.43}
+valuation {'tasks': ['valuation'], 'scores': {'fundamentals': 0.1707, 'valuation': 0.7812, 'risk': 0.1796, 'filings': 0.0993}, 'elapsed_ms': 1.92}
+risk {'tasks': ['fundamentals', 'risk'], 'scores': {'fundamentals': 0.3226, 'valuation': 0.1481, 'risk': 0.4177, 'filings': 0.1023}, 'elapsed_ms': 1.77}
+filings {'tasks': ['filings'], 'scores': {'fundamentals': 0.3001, 'valuation': 0.1924, 'risk': 0.1452, 'filings': 0.6521}, 'elapsed_ms': 1.6}
+PASS research access, semantic tool routing, evidence selection and dated page citation
+PASS ruled financial table, English OCR, page mapping, SHA-256 source manifest

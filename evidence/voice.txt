@@ -1,0 +1,17 @@
+EquityLens 375 Company overview Simulated RELIANCE. Close on 2025-06-30 was 1482.65 rupees. Secto
+EquityLens 375 Operating margin Simulated RELIANCE. Fiscal year ending 2025-03-31. Operating marg
+EquityLens 375 Valuation scenarios Simulated RELIANCE. Illustrative cash flow values per share. Bear
+EquityLens 375 Maximum drawdown Simulated RELIANCE. Historical annualized volatility 20.36 percen
+EquityLens 375 Evidence checks Simulated RELIANCE. Fiscal period 2025-03-31. Reconciliation pass
+EquityLens 375 Portfolio concentration Add a priced position to the portfolio first.
+EquityLens 375 PASS client tools and local calculations
+EquityLens 1440 PASS simulated Vapi event flow, deduplication, controls and privacy
+EquityLens 1440 Company overview Simulated RELIANCE. Close on 2025-06-30 was 1482.65 rupees. Secto
+EquityLens 1440 Operating margin Simulated RELIANCE. Fiscal year ending 2025-03-31. Operating marg
+EquityLens 1440 Valuation scenarios Simulated RELIANCE. Illustrative cash flow values per share. Bear
+EquityLens 1440 Maximum drawdown Simulated RELIANCE. Historical annualized volatility 20.36 percen
+EquityLens 1440 Evidence checks Simulated RELIANCE. Fiscal period 2025-03-31. Reconciliation pass
+EquityLens 1440 Portfolio concentration Add a priced position to the portfolio first.
+EquityLens 1440 PASS client tools and local calculations
+EquityLens captured 1 requests Connection failed. Check microphone permission, key restrictions, assistant settings and credits.
+EquityLens PASS bundled Vapi SDK, local rejection, microphone release

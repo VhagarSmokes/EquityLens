@@ -1,0 +1,5 @@
+*
+!vercel.json
+!dist/
+!dist/**
+!setup_assets.py

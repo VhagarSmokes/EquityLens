@@ -1,0 +1,17 @@
+const fs = require('node:fs'),vm=require('node:vm'), assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const context=vm.createContext({data:new Map(),labels:{},code:s=>s, console});
+vm.runInContext(html.slice(html.indexOf('function mergeItems('),html.indexOf('function switchMode(')),context);
+const put=(r,level='full')=>context.mergeItems([{s:'TEST.NS',...r}],level);
+const last=()=>context.data.get('TEST.NS');
+const sample={bars:[{d:'2025-05-01',c:1}],currency:'INR',financialCurrency:'INR',book:{'2025-03-31':{rev:100}},q:{Q1:{rev:25}},info:{fcf:10}};
+put(sample);assert.equal(last().book['2025-03-31'].rev,100);
+put({bars:[{d:'2025-05-02',c:2}],foreignStatements:true,financialCurrency:'USD',info:{fcf:null}});
+assert.equal(Object.keys(last().book).length,0,'Stale annual statements');
+assert.equal(Object.keys(last().q).length,0,'Stale quarterly statements');
+put(sample);assert.equal(last().stale,true,'Out-of-order snapshots blocked');context.data.clear();put(sample);put({bars:[{d:'2025-05-02',c:2}]},'quote');
+assert.equal(last().bars.length,2);assert.equal(last().info.fcf,10);
+put({bars:[]}); assert.equal(last().stale,true);
+assert.equal(Object.keys(last().book).length,0);assert.equal(last().info.fcf,undefined);
+context.data.clear();put(sample);put({...sample,financialCurrency:null});assert.equal(Object.keys(last().book).length,0);
+console.log('Snapshot replacement, foreign currency, unknown currency, quote merge and failed refresh passed.');

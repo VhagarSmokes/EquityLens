@@ -1,0 +1,2 @@
+Annual ratios, missing inputs, stale periods, sector exclusions, balance reconciliation and FCFF passed.
+Snapshot replacement, foreign currency, unknown currency, quote merge and failed refresh passed.
