@@ -1,6 +1,4 @@
-# EquityLens · Technical field guide
-
-[Installation](README.md) · [Tests](VALIDATION.md) · [Voice](VOICE.md) · [Interview questions](RELEASE.md)
+# Financial data and valuation
 
 ## From question to research brief
 
@@ -22,7 +20,7 @@ flowchart TD
   E --> S[Optional private archive]
 ~~~
 
-orchestrator.js selects bounded tasks and records timings. finance.js performs deterministic calculations. research.js supplies browser evidence and exposure analysis. An optional CPU classifier can add tasks, with explicit fallback to rules. One of the four [routing examples](evidence/filing-checks.txt) returned an extra task. Scores are cosine similarities, not calibrated probabilities. The checker flags a same-period revenue gap above 1% and an EPS bridge gap above 5%, with a one-rupee floor. These are review cues. Recomputing the same FCFF model checks consistency but cannot independently verify a provider's financial statements.
+orchestrator.js selects bounded tasks and records timings. finance.js performs deterministic calculations. research.js supplies browser evidence and exposure analysis. An optional CPU classifier can add tasks, with explicit fallback to rules. One of the four [routing examples](results/filing-checks.txt) returned an extra task. Scores are cosine similarities, not calibrated probabilities. The checker flags a same-period revenue gap above 1% and an EPS bridge gap above 5%, with a one-rupee floor. These are review cues. Recomputing the same FCFF model checks consistency but cannot independently verify a provider's financial statements.
 
 ## Local accounts
 
@@ -106,12 +104,6 @@ Trailing totals sum only four consecutive quarterly flows. Portfolio analytics a
 | [Kite Connect](https://kite.trade/docs/connect/v3/user/) | Candidate for user-approved holdings reconciliation | Verify application, current tariff and quotas. No keys supplied | Deferred. Require backend login exchange, user-scoped storage, revocation and audit before any read-only sync |
 
 No live brokerage, order placement, billing, automated shareholding feed or autonomous investment advice. Local access tiers separate permissions only.
-
-## Interview notes
-
-- **Why specialist functions?** Their outputs have explicit periods, units and evidence. An unconstrained language model cannot safely resolve missing denominators. CPU routing adds semantic matching without giving a model control of money.
-- **What fails at scale?** Requests rely on a bounded process cache and SQLite. Use a licensed ingestion service, dated snapshots and tenant-scoped database controls before expanding. Batch duplicate requests to avoid unnecessary quota use.
-- **Resume line.** Built a research terminal with 20 annual measures, scenario-based cash-flow valuation, a traceable research planner and issuer-scoped filing search with page citations.
 
 ## Optional search infrastructure
 

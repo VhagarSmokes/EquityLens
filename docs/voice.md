@@ -1,6 +1,5 @@
 # EquityLens · Voice and analytics
 
-[Mobile screenshot](voice/mobile.png) · [Test output](voice/evidence.txt)
 
 1. Open **Voice** or press **Alt + V**. Try **Operating margin**. Typed questions match supported topics. Inspect the source label and choose **Open view** to see the underlying dashboard. **Read aloud** uses browser speech synthesis if available.
 2. For two-way audio use HTTPS or localhost. In **Connect a Vapi account**, enter only a [Vapi public web key](https://dashboard.vapi.ai) restricted to the intended domain. Enable transient assistants for the included configuration or export setup JSON to configure a matching saved assistant and supply its ID. Keep private keys out of the app and repository.

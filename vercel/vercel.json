@@ -1,6 +1,5 @@
 {
   "framework": null,
-  "installCommand": "",
-  "buildCommand": "python3 setup_assets.py",
+  "buildCommand": "python3 build.py",
   "outputDirectory": "dist"
 }

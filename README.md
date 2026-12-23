@@ -1,18 +1,26 @@
 # EquityLens
 
-[Open the research workspace](https://equitylens-mg-2a7e6.fluffypaver5.chatgpt.site)
+**[Open EquityLens ↗](https://equitylens-brown.vercel.app)** · [How it works](docs/methods.md) · [Tests](docs/testing.md)
 
-Start in **Research** and select **Run research**. Pick one figure in the brief and follow it back to the filing. Then change the discount rate in the five-year cash flow model and compare the result with the peer range.
+An equity research terminal for Indian stocks. Check a price against its trading date, inspect the financial statements and test a valuation.
 
-![Equity research workspace](https://equitylens-mg-2a7e6.fluffypaver5.chatgpt.site/walkthrough.png)
+![EquityLens dashboard](docs/equitylens.png)
 
-The demo uses synthetic companies. Annual figures and trailing four-quarter flows are shown separately so you can check which period feeds the valuation. The local service adds filing search and OCR for scanned pages. Review extracted figures against the document before using them.
+Yahoo Finance supplies daily prices through yfinance. Quotes can be delayed. The data source menu switches between provider data and a separate synthetic demo.
 
-The earlier Python app is in [legacy](legacy).
+## Follow a number back to its source
+
+1. Select **Research → Full review → Run research**.
+2. Pick a figure in the brief and check its reporting period. Annual statements and trailing four-quarter flows can cover different dates.
+3. Change the discount rate in the five-year valuation and compare the implied value with the peer range.
+
+The filing cutoff applies to the documents searched. It doesn’t rewind the rest of the financial snapshot, so an earlier cutoff alone won’t reproduce a historical valuation.
+
+[finance.js](finance.js) contains the calculations. [orchestrator.js](orchestrator.js) combines the results with filing evidence. The [filings](filings) module handles local document search and extraction.
 
 ## Run locally
 
-Use a Python 3.12 virtual environment. From the repository root, run
+From a Python 3.12 virtual environment, run
 
 ```sh
 python setup_assets.py
@@ -20,8 +28,6 @@ python -m pip install -r requirements.txt
 python serve.py
 ```
 
-The setup script verifies a [versioned asset pack](https://equitylens-mg-2a7e6.fluffypaver5.chatgpt.site/assets-a15d3edf3c.zip) with SHA-256. For an offline install, pass the downloaded ZIP path to the script.
+Open http://127.0.0.1:8002.
 
-Open http://127.0.0.1:8002. The public demo runs in the browser. The local service is for workflows that need a backend. Vapi calls are optional.
-
-[Implementation notes](ENGINEERING.md) · [Checks](VALIDATION.md) · [Voice setup](VOICE.md) · [Deployment](DEPLOY.md)
+[Voice setup](docs/voice.md) · [Deployment](docs/deployment.md)
