@@ -1,37 +1,46 @@
-"""Install versioned model and browser assets. Run before the first local start."""
+"""Restore the checked-in browser assets and verify model files."""
 import hashlib
-import io
 import sys
 import zipfile
 from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
-DIGEST = "a15d3edf3cca8d7698d270c81e75662b6b29ae58ea309b1a7db87cd6a94c1732"
-URL = "https://equitylens-mg-2a7e6.fluffypaver5.chatgpt.site/assets-a15d3edf3c.zip"
+VENDOR = (ROOT / "vercel" if (ROOT / "vercel" / "vendor").is_dir() else ROOT) / "vendor"
+PACKS = {
+    "app.zip": "06e8db4ee08a17978b29e40369f6b6f9dc88527b3a2bb422abee9077608c53e8"
+}
+MODEL = ROOT / "filings/encoder/model_quantized.onnx"
+URL = "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx"
+MODEL_SHA = "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+
+
+def install_encoder():
+    if MODEL.exists():
+        data = MODEL.read_bytes()
+    else:
+        with urlopen(URL, timeout=120) as response:
+            data = response.read(32 * 1024 * 1024)
+    if hashlib.sha256(data).hexdigest() != MODEL_SHA:
+        raise SystemExit("Unexpected MiniLM model checksum")
+    if not MODEL.exists():
+        MODEL.write_bytes(data)
 
 
 def install():
-    if len(sys.argv) > 1:
-        data = Path(sys.argv[1]).read_bytes()
-    else:
-        print("Fetching", URL)
-        with urlopen(URL, timeout=120) as response:
-            data = response.read(32 * 1024 * 1024)
-    if hashlib.sha256(data).hexdigest() != DIGEST:
-        raise SystemExit("Asset checksum failed. No files were written.")
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for name in archive.namelist():
-            target = (ROOT / name).resolve()
-            target.relative_to(ROOT)
-            content = archive.read(name)
-            if target.exists() and target.read_bytes() != content:
-                raise SystemExit(f"Move your modified file aside before installing: {name}")
-        for name in archive.namelist():
-            if not (ROOT / name).exists():
-                archive.extract(name, ROOT)
-    print("Assets verified.")
+    for name, digest in PACKS.items():
+        path = VENDOR / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Checksum mismatch for {name}")
+        with zipfile.ZipFile(path) as archive:
+            for item in archive.namelist():
+                target = (ROOT / item).resolve()
+                target.relative_to(ROOT)
+                if not target.exists():
+                    archive.extract(item, ROOT)
 
 
 if __name__ == "__main__":
     install()
+    if "--web" not in sys.argv:
+        install_encoder()

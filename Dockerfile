@@ -3,6 +3,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements-linux.lock .
 RUN python -m pip install --no-cache-dir -r requirements-linux.lock && useradd --create-home equityapp && chown equityapp:equityapp /app
+COPY vercel/vendor vendor
 COPY setup_assets.py .
 RUN python setup_assets.py
 COPY . .

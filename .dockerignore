@@ -19,3 +19,9 @@
 !orchestrator.js
 !filings
 filings/private/
+!vercel/vendor/
+!vercel/vendor/**
+!vercel/
+vercel/*
+!vercel/vendor/
+!vercel/vendor/**
